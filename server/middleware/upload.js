@@ -1,9 +1,10 @@
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const uploadsDir = require('../config/uploadsDir');
 
-const imageUploadDir = path.join(__dirname, '../uploads/images');
-const audioUploadDir = path.join(__dirname, '../uploads/audio');
+const imageUploadDir = path.join(uploadsDir, 'images');
+const audioUploadDir = path.join(uploadsDir, 'audio');
 [imageUploadDir, audioUploadDir].forEach(dir => {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 });
